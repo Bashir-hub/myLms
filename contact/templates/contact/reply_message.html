@@ -1,0 +1,24 @@
+{% extends 'Accounts/dashboard_base.html' %}
+{% block title %}Reply to Message{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h4 class="mb-3">Reply to: {{ message_obj.name }}</h4>
+    <p><strong>Email:</strong> {{ message_obj.email }}</p>
+    <p><strong>Original Subject:</strong> {{ message_obj.subject }}</p>
+    <p><strong>Message:</strong> {{ message_obj.message }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Subject</label>
+            <input type="text" name="subject" class="form-control" value="Re: {{ message_obj.subject }}" required>
+        </div>
+        <div class="mb-3">
+            <label>Reply Message</label>
+            <textarea name="reply_message" rows="5" class="form-control" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Reply</button>
+    </form>
+</div>
+{% endblock %}

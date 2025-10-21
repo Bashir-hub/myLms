@@ -1,0 +1,20 @@
+{% extends 'Accounts/base.html' %}
+{% load static %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block content %}
+<div class="container mt-5">
+  <h3>Update Profile</h3>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="photo" class="form-label">Profile Photo</label>
+      <input type="file" name="photo" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label for="bio" class="form-label">Bio</label>
+      <textarea name="bio" class="form-control">{{ profile.bio }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% load static%}
+
+{% block title %}Edit Users{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h3>Edit User</h3>
+  <form action = "{% url 'edit_user' user.id %}" method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="first_name">First Name</label>
+      <input type="text" name="first_name" class="form-control" value="{{ user.first_name }}">
+    </div>
+    <div class="mb-3">
+      <label for="last_name">Last Name</label>
+      <input type="text" name="last_name" class="form-control" value="{{ user.last_name }}">
+    </div>
+    <div class="mb-3">
+      <label for="email">Email</label>
+      <input type="email" name="email" class="form-control" value="{{ user.email }}">
+    </div>
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a href="{% url 'user_list' %}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock%}

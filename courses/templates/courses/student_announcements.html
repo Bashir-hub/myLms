@@ -1,0 +1,27 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% block title %}Course Announcement{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="text-center mb-4">📢 Course Announcements</h3>
+    {% if announcements %}
+        <div class="list-group">
+            {% for announcement in announcements %}
+                <div class="list-group-item mb-2 shadow-sm">
+                    <h5>{{ announcement.title }}</h5>
+                    <p>{{ announcement.message }}</p>
+                    <small class="text-muted">
+                        Posted on {{ announcement.created_at|date:"F j, Y, g:i a" }} |
+                        Course: {{ announcement.course.title }}
+                    </small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center">
+            No announcements available.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

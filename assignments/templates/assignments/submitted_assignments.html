@@ -1,0 +1,45 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% block title %}Available courses{% endblock %}
+
+{% block content %}
+<h3 class="text-center mb-4 p-3 bg-light rounded shadow-sm text-primary">Submitted Assignments</h3>
+<table class="table table-bordered table-striped">
+    <thead class="bg-dark text-white text-center">
+        <tr>
+            <th>S/N</th>
+            <th>Student</th>
+            <th>Assignment</th>
+            <th>Submitted At</th>
+            <th>File</th>
+            <th>Grade</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for submission in submissions %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ submission.student.username }}</td>
+            <td>{{ submission.assignment.title }}</td>
+            <td>{{ submission.submitted_at }}</td>
+            <td><a href="{{ submission.file.url }}" class="btn btn-sm btn-primary">Download</a></td>
+            <td>
+                {% if submission.graded %}
+                    {{ submission.grade }}
+                {% else %}
+                    <span class="badge bg-warning text-dark">Not Graded</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not submission.graded %}
+                <a href="{% url 'grade_submission' submission.id %}" class="btn btn-sm btn-success">Grade</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">No submissions available.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

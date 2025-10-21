@@ -1,0 +1,74 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% load static%}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+<h3 class="text-center text-info fw-bold my-4">
+  <i class="bi bi-people-fill me-2"></i> All Users
+</h3>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td>{{ user.first_name }} {{ user.last_name }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>{{ user.is_active|yesno:"Active,Inactive" }}</td>
+        <td class="text-nowrap">
+        <div class="btn-group" role="group" aria-label="User Actions">
+           <!-- Edit -->
+            <a href="{% url 'edit_user' user.id %}" class="btn btn-primary" title="Edit User">
+            <i class="bi bi-pencil-square text-white"></i>
+            </a>
+
+           <!-- Activate/Deactivate -->
+            <a href="{% url 'toggle_user_active' user.id %}" 
+            class="btn {% if user.is_active %}btn-secondary{% else %}btn-success{% endif %}" 
+            title="{% if user.is_active %}Deactivate{% else %}Activate{% endif %}">
+            {% if user.is_active %}
+            <i class="bi bi-person-dash text-white"></i>
+            {% else %}
+            <i class="bi bi-person-check text-white"></i>
+            {% endif %}
+            </a>
+
+           <!-- Promote/Demote is_staff -->
+            <a href="{% url 'toggle_user_admin' user.id %}" 
+            class="btn {% if user.is_staff %}btn-warning{% else %}btn-outline-warning{% endif %}" 
+            title="{% if user.is_staff %}Revoke Admin{% else %}Promote to Admin{% endif %}">
+            {% if user.is_staff %}
+            <i class="bi bi-shield-slash"></i>
+            {% else %}
+            <i class="bi bi-shield-check"></i>
+            {% endif %}
+            </a>
+
+           <!-- Role Switch -->
+           <a href="{% url 'toggle_user_role' user.id %}" 
+           class="btn {% if user.role == 'admin' %}btn-dark{% else %}btn-info{% endif %}" 
+           title="{% if user.role == 'admin' %}Revert to Teacher{% else %}Make Admin Role{% endif %}">
+           <i class="bi bi-person-badge text-white"></i>
+           </a>
+     </div>
+   </td>
+ </tr>
+ {% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

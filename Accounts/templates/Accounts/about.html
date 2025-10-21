@@ -1,0 +1,78 @@
+{% extends 'Accounts/base.html' %}
+{% load static %}
+
+{% block title %}About US{% endblock %}
+
+{% block content %}
+<section class="text-white text-center py-5" style="
+  background: url('{% static 'images/developer_at_desk.jpg' %}') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  min-height: 60vh;
+">
+  <div style="background-color: rgba(0, 0, 0, 0.5); position: absolute; top: 0; left: 0; right: 0; bottom: 0;"></div>
+  <div class="container position-relative">
+    <h1 class="display-5 fw-bold" style="color: #ffe082;">About This Project</h1><br>
+    <p class="lead" style="color: #f0f0f0;">Built with passion to transform education through technology and bridge the gap between students and educators.</p>
+  </div>
+</section>
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center mb-5">
+      <!-- Developer Section -->
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="{% static 'images/meri_photo3.jpg' %}" alt="Developer" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h2>Meet the Developer</h2>
+        <p>Hello! I'm <strong>Bashir Ibrahim Sani</strong>, a final-year student of Computer Science. This Learning Management System (LMS) is my final-year research project — developed to address poor academic performance in a selected Nigerian university.</p>
+
+        <p>With the rising challenges in educational delivery, I created this LMS to enhance interaction between students and teachers, provide access to learning materials, and enable virtual classroom engagement. This solution is aimed at both solving real-world academic challenges and showcasing the application of skills I've gained in my course of study.</p>
+
+        <p><strong>Tools Used:</strong> Django, HTML5, Bootstrap 5, PostgreSQL, JavaScript</p>
+        <p><strong>Key Features:</strong> Role-based access (Admin, Teacher, Student), Course & Material Management, Forum, Live Session, Assignments, and Student Progress Tracking.</p>
+
+        <a href="{% url 'contact_form' %}" class="btn btn-primary mt-3">Contact Me</a>
+      </div>
+    </div>
+
+    <!-- Supervisor Section -->
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="{% static 'images/Dr.Borodo.jpg' %}" alt="Supervisor" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h2>Project Supervisor</h2>
+        <p>This project was supervised by <strong>Dr. Salisu Musa Borodo</strong>, a senior lecturer in the Department of Computer Science, Bayero University, Kano.</p>
+
+        <p>With deep insights and constant guidance throughout the development process, Dr. Borodo played a vital role in shaping the academic and technical direction of the project.</p>
+
+        <p><strong>Special Thanks:</strong> For constructive feedback, mentorship, and encouragement throughout the research and development process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-5 text-center">
+  <div class="container">
+    <h2 class="mb-4">Project Highlights</h2>
+    <div class="row">
+      <div class="col-md-4">
+        <h4>🎯 Mission</h4>
+        <p>To use digital solutions in making quality education accessible, interactive, and efficient for both students and teachers.</p>
+      </div>
+      <div class="col-md-4">
+        <h4>💡 Vision</h4>
+        <p>A future where every student can learn conveniently and collaboratively through a seamless digital platform.</p>
+      </div>
+      <div class="col-md-4">
+        <h4>📚 Outcome</h4>
+        <p>Successfully developed and deployed a complete LMS web application solving real educational challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+{% endblock %}

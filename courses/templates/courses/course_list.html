@@ -1,0 +1,43 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% block title %}Manage Courses{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="text-primary fw-bold mb-0">
+    <i class="bi bi-journal-bookmark-fill me-2"></i> All Courses
+  </h4>
+  <a href="{% url 'course_add' %}" class="btn btn-success">
+    <i class="bi bi-plus-circle-fill me-1"></i> Add New Course
+  </a>
+</div>
+
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Teacher</th>
+      <th>Approved</th>
+      <th>Created At</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for course in courses %}
+    <tr>
+      <td>{{ course.title }}</td>
+      <td>{{ course.teacher.get_full_name }}</td>
+      <td>{{ course.is_approved }}</td>
+      <td>{{ course.created_at|date:"Y-m-d" }}</td>
+      <td>
+        <a href="{% url 'course_edit' course.id %}" class="btn btn-primary btn-sm">Edit</a>
+        <a href="{% url 'course_approve' course.id %}" class="btn btn-warning btn-sm">
+          {% if course.is_approved %}Unapprove{% else %}Approve{% endif %}
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

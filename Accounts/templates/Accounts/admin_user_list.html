@@ -1,0 +1,24 @@
+{% extends 'Accounts/dashboard_base.html'%}
+{% load static %}
+
+
+{% block title %}Admin User List{% endblock %}
+
+{%block content%}
+<h3>Manage Admins</h3>
+<table class="table">
+  <thead>
+    <tr><th>Username</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for teacher in teachers %}
+    <tr>
+      <td>{{ teacher.username }}</td>
+      <td>
+        <a href="{% url 'promote_user' teacher.id %}" class="btn btn-sm btn-success">Promote to Admin</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{%endblock%}

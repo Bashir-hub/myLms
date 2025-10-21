@@ -1,0 +1,53 @@
+{% extends 'Accounts/dashboard_base.html'%}
+{% load static %}
+{% block title %}Teacher Dashboard{% endblock %}
+
+
+           {% block content %}
+<div class="container mt-5">
+    <h3 class="text-center mb-4"><i class="bi bi-speedometer2 text-primary"></i> Welcome, {{ user.username }}!</h3>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Courses</h5>
+                    <a href="{% url 'teacher_courses' %}" class="btn btn-primary btn-sm">View Courses</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-success">
+                <div class="card-body text-center">
+                    <h5 class="card-title">View Enrollments</h5>
+                   <a href="{% url 'teacher_enrollments' %}" class="btn btn-success btn-sm">View Enrollments</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-info">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Upload Materials</h5>
+                    <a href="{% url 'upload_material' %}" class="btn btn-info btn-sm">Upload</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Assignments</h5>
+                    <a href="{% url 'submitted_assignments' %}" class="btn btn-warning btn-sm">Grade Submissions</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-danger">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Send Announcement</h5>
+                    <a href="{% url 'send_announcement' %}" class="btn btn-danger btn-sm">Send</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

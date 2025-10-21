@@ -1,0 +1,23 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% block title %}Approve Courses{% endblock %}
+
+{% block content %}
+<h4>Pending Course Approvals</h4>
+<table class="table">
+    <thead>
+        <tr><th>Title</th><th>Teacher</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.title }}</td>
+            <td>{{ course.teacher.username }}</td>
+            <td><a href="{% url 'course_approve' course.id %}" class="btn btn-success btn-sm">Approve</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No courses pending approval</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

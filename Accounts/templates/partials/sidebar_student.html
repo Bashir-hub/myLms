@@ -1,0 +1,60 @@
+
+<ul class="nav flex-column">
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'student_dashboard' %}active{% endif %}" href="{% url 'student_dashboard' %}">
+            <i class="bi bi-house-door-fill"></i> Dashboard
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'available_courses' %}active{% endif %}" href="{% url 'available_courses' %}">
+           <i class="bi bi-person-check-fill"></i> Available Courses
+        </a>
+    </li>
+     
+     <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'enroll_course' %}active{% endif %}" href="{% url 'my_courses' %}">
+           <i class="bi bi-person-check-fill"></i> My Enrolled Courses
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'material' %}active{% endif %}" href="{% url 'material' %}">
+            <i class="bi bi-book-half"></i>  Access Materials
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'assignment' %}active{% endif %}" href="{% url 'assignment' %}">
+            <i class="bi bi-journal-text"></i> View Assignment
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'grade' %}active{% endif %}" href="{% url 'grade' %}">
+            <i class="bi bi-bar-chart-line-fill"></i> View Grades
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'student_announcements' %}active{% endif %}" href="{% url 'student_announcements' %}">
+            <i class="bi bi-megaphone-fill"></i>  Announcements   
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'forum_home' %}active{% endif %}" href="{% url 'forum_home' %}">
+            <i class="bi bi-chat-dots"></i> Forum
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'join_live_sessions' %}active{% endif %}" href="{% url 'join_live_sessions' %}">
+            <i class="bi bi-camera-video-fill"></i> Join Live Sessions
+        </a>
+    </li> 
+     <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'update_profile' %}active{% endif %}" href="{% url 'update_profile' %}">
+             <i class="bi bi-person-circle me-1"></i> update Profile
+        </a>
+    </li>       
+     <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'logout' %}active{% endif %}" href="{% url 'logout' %}">
+             <i class="bi bi-box-arrow-right"></i></i> LogOut
+        </a>
+    </li>    
+</ul>
+

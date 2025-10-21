@@ -1,0 +1,56 @@
+{% extends 'Accounts/dashboard_base.html' %}
+
+{% block title %}Site Analysis{% endblock %}
+
+{% block content %}
+ <h3 class="text-center mb-4">
+  <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+  <span class="fw-bold">Site Analytics Dashboard</span>
+</h3>
+
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Students</h5>
+            <h2>{{ student_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white p-3">
+            <h5>Total Teachers</h5>
+            <h2>{{ teacher_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-warning text-dark p-3">
+            <h5>Total Courses</h5>
+            <h2>{{ course_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-info text-white p-3">
+            <h5>Total Enrollments</h5>
+            <h2>{{ enrollment_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-dark text-white p-3">
+            <h5>Total Assignments</h5>
+            <h2>{{ assignment_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-secondary text-white p-3">
+            <h5>Submissions</h5>
+            <h2>{{ submission_count }}</h2>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-danger text-white p-3">
+            <h5>Announcements</h5>
+            <h2>{{ announcement_count }}</h2>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'Accounts/dashboard_base.html'%}
+{% load static%}
+{% block title %}Student Dashboard{% endblock %}
+
+
+{% block content %}
+<div class="container mt-5">
+    <h3 class="text-center mb-4"><i class="bi bi-mortarboard text-success"></i> Welcome, {{ user.username }}!</h3>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Courses</h5>
+                    <a href="{% url 'my_courses' %}" class="btn btn-primary btn-sm">View Enrolled Courses</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Course Materials</h5>
+                    <a href="{% url 'material' %}" class="btn btn-info btn-sm">View Materials</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Assignments</h5>
+                    <a href="{% url 'assignment' %}" class="btn btn-warning btn-sm">View Assignments</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Grades</h5>
+                    <a href="{% url 'grade' %}" class="btn btn-success btn-sm">View Grades</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Announcements</h5>
+                    <a href="{% url 'student_announcements' %}" class="btn btn-danger btn-sm">Read</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

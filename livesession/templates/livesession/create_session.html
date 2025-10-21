@@ -1,0 +1,40 @@
+{% extends 'Accounts/base.html' %}
+
+{% block title %} Create Live Session{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <!--<h4 class="mb-4 text-center text-primary">Create Live Session</h4>-->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+  <a href="{% url 'teacher_dashboard' %}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left-circle"></i> Back to Dashboard
+  </a>
+  <h4 class="text-center text-primary">Schedule a Live Session</h4>
+</div>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label>Title</label>
+      <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Course</label>
+      <select name="course_id" class="form-control" required>
+        {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Scheduled Date & Time</label>
+      <input type="datetime-local" name="scheduled_at" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label>Meeting Link (Zoom/Google Meet/Jitsi)</label>
+      <input type="url" name="meeting_link" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Session</button>
+  </form>
+</div>
+{% endblock %}

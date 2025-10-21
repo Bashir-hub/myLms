@@ -1,0 +1,28 @@
+{% extends 'Accounts/base.html' %}
+
+{% block title %} Create Live Session{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+   <div class="d-flex justify-content-between align-items-center mb-3">
+  <a href="{% url 'student_dashboard' %}" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left-circle"></i> Back to Dashboard
+  </a>
+  <h4 class="text-center text-primary">Join Available Live Sessions</h4>
+</div>
+ 
+  <!--<h4 class="mb-4 text-center text-success">Available Live Sessions</h4>-->
+  {% for session in sessions %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ session.title }}</h5>
+        <p class="mb-1"><strong>Course:</strong> {{ session.course.title }}</p>
+        <p class="mb-1"><strong>Scheduled:</strong> {{ session.scheduled_at|date:"M d, Y H:i" }}</p>
+        <a href="{{ session.meeting_link }}" target="_blank" class="btn btn-sm btn-success">Join Now</a>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-center">No live sessions available at the moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}

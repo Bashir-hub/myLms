@@ -1,0 +1,82 @@
+{% extends 'Accounts/base.html' %}
+{% load static %}
+
+
+
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="text-white text-center py-5" style="
+  background: url('{% static 'images/myhero_image2.jpg' %}') no-repeat center center; 
+  background-size: cover;
+  position: relative;
+  min-height: 60vh; 
+  ">
+  
+  <div style="
+    background-color: rgba(0, 0, 0, 0.1); 
+    position: absolute; 
+    top: 0; left: 0; right: 0; bottom: 0;">
+  </div>
+  <div class="container position-relative">
+    <h1 class="display-6 fw-bold" style="color: #f8f871;">Empowering Education Through Innovation</h1><br><br>
+    <p class="lead" style="color: #e0f7fa;">An interactive Learning Management System designed to combat poor academic performance.</p><br><br>
+    <a href="{% url 'register' %}" class="btn btn-light btn-lg mt-3">Get Started</a>
+  </div>
+</section>
+
+<!-- Overview Section -->
+<section class="py-5">
+  <div class="container text-center">
+    <h2 class="mb-4">Why Choose Our LMS?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <img src= "{% static 'images/material.jpg' %}" class="img-fluid mb-3" alt="Learning Materials">
+        <h5>Access to Materials</h5>
+        <p>Students can easily download notes, slides, and videos shared by instructors.</p>
+      </div>
+      <div class="col-md-4">
+        <img src= "{% static 'images/forum.jpg' %}" class="img-fluid mb-3" alt="Interactive Forum">
+        <h5>Interactive Forum</h5>
+        <p>Students and teachers can discuss topics, solve problems, and engage actively.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="{% static 'images/live_session.png' %}" class="img-fluid mb-3" alt="Live Classes">
+        <h5>Live Sessions</h5>
+        <p>Virtual real-time classes with Q&A sessions to replicate in-classroom engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Purpose Section -->
+<section class="bg-light py-5">
+  <div class="container text-center">
+    <h2 class="mb-4">Project Background</h2>
+    <p class="fs-5">This LMS was developed as part of a final year research project addressing <strong>causes of poor student performance</strong> in university education. By bridging the gap in learning materials, teacher-student interaction, and accessibility, this system offers a modern solution to enhance academic success.</p>
+  </div>
+</section>
+
+<!-- Dynamic Metrics Section (optional) -->
+<section class="bg-white py-5">
+  <div class="container text-center">
+    <h2 class="mb-4">Our Progress</h2>
+    <div class="row justify-content-center">
+      <div class="col-6 col-md-3">
+        <h1 class="display-5 text-primary">{{ total_students }}</h1>
+        <p>Students</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h1 class="display-5 text-success">{{ total_teachers }}</h1>
+        <p>Teachers</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h1 class="display-5 text-warning">{{ total_courses }}</h1>
+        <p>Courses</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
